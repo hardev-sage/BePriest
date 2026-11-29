@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-deep: #121a33;
+  --color-indigo-ink: #1f2a4d;
+  --color-paper: #efe6d2;
+  --color-paper-soft: #f6efdf;
+  --color-paper-dark: #e0d3b5;
+  --color-vermillion: #b4472f;
+  --color-gold: #b8964f;
+  --color-sumi: #1c1b1a;
+}
+
+@theme inline {
+  --font-serif: var(--font-jp-serif), "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+}
+
+:root {
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --waves: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'><g fill='none' stroke='%23b8964f' stroke-opacity='.35'><circle cx='0' cy='20' r='10'/><circle cx='0' cy='20' r='6'/><circle cx='40' cy='20' r='10'/><circle cx='40' cy='20' r='6'/><circle cx='20' cy='10' r='10'/><circle cx='20' cy='10' r='6'/></g></svg>");
+}
+
+body {
+  @apply bg-paper text-sumi antialiased;
+  background-image: var(--noise);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-sm border border-gold/30 bg-paper-soft/80 p-5 shadow-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vermillion disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-vermillion text-paper hover:bg-vermillion/90;
+  }
+  .btn-ink {
+    @apply bg-indigo-ink text-paper hover:bg-indigo-deep;
+  }
+  .btn-ghost {
+    @apply border border-sumi/25 text-sumi hover:bg-paper-dark/60;
+  }
+  .input {
+    @apply w-full rounded-sm border border-sumi/25 bg-paper px-3 py-2 text-sm text-sumi placeholder:text-sumi/40 focus:border-indigo-ink focus:ring-1 focus:ring-indigo-ink focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold tracking-widest text-sumi/60 uppercase;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-indigo-ink/30 px-3 py-1 text-xs text-indigo-ink;
+  }
+  .chip-toggle {
+    @apply cursor-pointer transition-colors hover:bg-indigo-ink/10;
+  }
+  .chip-toggle[aria-pressed="true"] {
+    @apply border-indigo-ink bg-indigo-ink text-paper;
+  }
+  .waves {
+    background-image: var(--waves);
+    background-size: 40px 20px;
+  }
+}
